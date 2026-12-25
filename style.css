@@ -1,0 +1,70 @@
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Plex; src: url(fonts/IBMPlexSansArabic_700Bold.ttf); font-weight: 700; font-display: swap; }
+@font-face { font-family: Jakarta; src: url(fonts/PlusJakartaSans_400Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Jakarta; src: url(fonts/PlusJakartaSans_700Bold.ttf); font-weight: 700; font-display: swap; }
+
+:root { --ink: #1a0f10; --soft: #6f5959; --wine: #5f2626; --cover: #6b2a2e; --gold: #d9be8f; --card: #fdf8f3; --line: #e6dad5; color-scheme: light; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 17px/1.75 Jakarta, Plex, sans-serif; }
+html[lang=ar] body { font-family: Plex, sans-serif; }
+body.closed { overflow: hidden; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; min-height: 48px; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+main { position: relative; max-width: 480px; margin: 0 auto; padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+#lang { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; border: 0; background: none; padding: 0 12px; color: var(--wine); font-weight: 700; z-index: 1; }
+#couple { display: block; width: 86%; height: auto; margin: 20px auto -8px; }
+
+#card { text-align: center; background: var(--card); border: 1.5px solid var(--gold); border-radius: 20px; padding: 30px 20px 26px; overflow-wrap: anywhere; }
+#card p { margin: 0 0 6px; color: var(--soft); }
+#card h1 { margin: 6px 0 0; color: var(--wine); font-size: 40px; line-height: 1.35; font-weight: 700; }
+#card h1 small { display: block; font-size: 19px; color: var(--soft); font-weight: 400; }
+#card hr { border: 0; border-top: 1px solid var(--gold); width: 55%; margin: 20px auto; }
+#card strong { display: block; font-size: 19px; color: var(--ink); }
+#card a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; margin-top: 8px; border: 1px solid var(--gold); border-radius: 14px; color: var(--wine); font-weight: 700; text-decoration: none; }
+
+#reply { padding: 28px 4px 8px; }
+#reply h2 { font-size: 24px; line-height: 1.4; margin: 0 0 4px; }
+#reply p { margin: 0 0 14px; color: var(--soft); }
+#reply label { display: block; margin-bottom: 14px; font-weight: 700; }
+#reply input { display: block; width: 100%; height: 54px; margin-top: 6px; padding: 0 16px; border: 1px solid #cdbcb6; border-radius: 14px; background: #fff; font-weight: 400; }
+.pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.pick button { min-height: 58px; border: 1.5px solid var(--line); border-radius: 16px; background: #fff; font-weight: 700; }
+.pick button[aria-pressed=true] { border-color: var(--wine); background: #f8efec; color: var(--wine); }
+.count { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; font-weight: 700; }
+.count div { display: flex; align-items: center; gap: 6px; }
+.count button { width: 48px; border: 1px solid #cdbcb6; border-radius: 50%; background: #fff; font-size: 24px; line-height: 1; }
+.count output { min-width: 44px; text-align: center; font-size: 24px; }
+.main { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: var(--wine); color: #fff; font-weight: 700; }
+button:disabled { opacity: .45; cursor: default; }
+.plain { width: 100%; border: 0; background: none; color: var(--wine); font-weight: 700; }
+#reply .bad { color: #a3221c; margin: 10px 0 0; }
+footer { text-align: center; color: var(--soft); font: 400 14px/1.6 Jakarta, sans-serif; padding-top: 22px; }
+
+/* The two doors meet in the middle; each shows half of one picture. */
+#cover { position: fixed; inset: 0; z-index: 5; direction: ltr; perspective: 1400px; overflow: hidden; }
+.door { position: absolute; inset-block: 0; width: 50%; background: var(--cover); overflow: hidden; transition: transform 1.9s cubic-bezier(.45, .05, .3, 1), filter 1.9s; }
+.left { left: 0; transform-origin: left; }
+.right { right: 0; transform-origin: right; box-shadow: inset 1px 0 #0006; }
+.door i { position: absolute; inset-block: 0; width: 100vw; background: url(img/wreath.webp) center / min(94vw, 62vh, 560px) no-repeat; }
+.door i::after { content: ''; position: absolute; inset: 14px; border: 1.5px solid #c9a46a; border-radius: 12px; }
+.left i { left: 0; }
+.right i { right: 0; }
+.open .left { transform: rotateY(-100deg); filter: brightness(.45); }
+.open .right { transform: rotateY(100deg); filter: brightness(.45); }
+#front { position: absolute; inset: 0; margin: auto; width: min(48vw, 32vh, 290px); height: fit-content; text-align: center; color: #f4ece8; line-height: 1.5; transition: opacity .35s; overflow-wrap: anywhere; }
+html[dir=rtl] #front { direction: rtl; }
+#front b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; font-size: 22px; line-height: 1.4; }
+#front b.long { font-size: 17px; }
+#front button { position: fixed; inset-inline: 0; bottom: max(9vh, 40px); width: fit-content; min-width: 190px; min-height: 54px; margin: auto; padding: 0 24px; border: 0; border-radius: 14px; background: #f4ece8; color: var(--wine); font-weight: 700; }
+.open #front { opacity: 0; }
+#petals { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 6; }
+noscript { position: fixed; inset: auto 0 24px; z-index: 9; text-align: center; color: #fff; }
+
+/* The page behind the doors comes closer as they open. */
+#inside { transition: transform 1.9s cubic-bezier(.2, .7, .2, 1); transform-origin: 50% 40vh; }
+.closed #inside { transform: scale(.9); }
+@media (prefers-reduced-motion: reduce) { .door, #front, #inside { transition: none; } .closed #inside { transform: none; } }
