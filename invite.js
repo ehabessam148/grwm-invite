@@ -235,7 +235,7 @@ function petals() {
   c.width = w * k;
   c.height = h * k;
   const shape = new Path2D('M0 11C-12 4-10-10 0-8C10-10 12 4 0 11');
-  const all = Array.from({ length: 46 }, (_, i) => ({ at: Math.random() * 0.35, x: Math.random() * w, spin: 2 + Math.random() * 5, near: 0.8 + Math.random(), turn: Math.random() * 6, color: ['#f3e6df', '#e3b7ae', '#b5636a', '#7d2a33'][i % 4] }));
+  const all = Array.from({ length: 46 }, (_, i) => ({ at: Math.random() * 0.35, x: Math.random() * w, spin: 2 + Math.random() * 5, near: 0.8 + Math.random(), turn: Math.random() * 6, color: ['#f8be3f', '#f7b3c2', '#e36485', '#b01f42'][i % 4] }));
   const start = performance.now();
   (function frame(now) {
     const x = (now - start) / 3400;
